@@ -26,12 +26,12 @@ int main(int argc, char *argv[])
     char **new_states = malloc(sizeof(states)); 
 
     i = 0;
-    while(i < num_states){
+    while(i <= num_states){
         new_states[i] = argv[i];
         i++;
     } 
     i = 0;
-    while(i < num_states) {
+    while(i <= num_states) {
         printf("state %d: %s\n", i, new_states[i]);
         i++;
     }

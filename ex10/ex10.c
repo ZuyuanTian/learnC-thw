@@ -20,6 +20,8 @@ int main(int argc, char *argv[])
 
     for(i = 0; i < num_states; i++) {
         printf("state %d: %s\n", i, states[i]);
+        if(states[i] == NULL)
+            break;
     }
 
     argv[2] = states[3];
