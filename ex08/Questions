@@ -1,0 +1,2 @@
+Q1: int byte size
+A: 2 byte for 16 bit machine, and 4 byte for 32 bit and 64 bit machine

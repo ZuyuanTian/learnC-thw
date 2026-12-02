@@ -1,0 +1,5 @@
+Q1. more printf format option
+A: %o oct   %x hex(lower case)  %X hex(upper case)
+    %% %(itself)
+Q2. print ""
+A: print("%c",'\0');
