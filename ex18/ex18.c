@@ -4,9 +4,9 @@
 #include <string.h>
 
 #define switch(a, b) { \
-    int temp = *(a); \
-    *(a) = *(b); \
-    *(b) = temp; \
+    int temp = *a; \
+    *a = *b; \
+    *b = temp; \
 }
 
 /** Our old friend die from ex17. */
@@ -53,22 +53,33 @@ int *bubble_sort(int *numbers, int count, compare_cb cmp)
     return target;
 }
 
-int *qsort(int *numbers, int count, compare_cb cmp)
+void _quick_sort(int *numbers, int count, compare_cb cmp)
 {
+    
     if(count < 2) {
-        return numbers;
+        return;
     }
-    int j;
-    for(int i = 1, j = 1; i < count; i++){
+    int i, j;
+    for( i = 1, j = 1; i < count; i++){
         if(cmp(numbers[i], numbers[0]) < 0){
             switch(&numbers[i], &numbers[j]);
             j++;
         }
     }
     switch(&numbers[0], &numbers[j-1]);
-    qsort(numbers, j-1, cmp);
-    qsort(numbers+j, count-j, cmp);
+    _quick_sort(numbers, j-1, cmp);
+    _quick_sort(numbers+j, count-j, cmp);
 }
+
+int *quick_sort(int*numbers, int count, compare_cb cmp)
+{
+    int *target = malloc(count * sizeof(int));
+    if(!target) die("Memory error.");
+    memcpy(target, numbers, count * sizeof(int));
+    _quick_sort(target, count, cmp);
+    return target;
+}
+
 
 int sorted_order(int a, int b)
 {
@@ -132,8 +143,8 @@ int main(int argc, char *argv[])
         numbers[i] = atoi(inputs[i]);
     }
 
-    test_sorting(numbers, count, qsort, sorted_order);
-    test_sorting(numbers, count, bubble_sort, reverse_order);
+    test_sorting(numbers, count, quick_sort, sorted_order);
+    test_sorting(numbers, count, quick_sort, reverse_order);
     test_sorting(numbers, count, bubble_sort, strange_order);
 
     free(numbers);
