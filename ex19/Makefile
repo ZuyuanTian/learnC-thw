@@ -5,4 +5,7 @@ all: ex19
 ex19: object.o
 
 clean:
-  rm -f ex19 object.o
+	rm -f ex19 object.o
+
+test:
+	bash ./test.sh

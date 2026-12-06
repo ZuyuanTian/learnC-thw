@@ -17,6 +17,7 @@ void Object_destroy(void *self)
 void Object_describe(void *self)
 {
     Object *obj = self;
+    assert(obj->description != NULL);
     printf("%s.\n", obj->description);
 }
 
@@ -50,6 +51,7 @@ void *Object_new(size_t size, Object proto, char *description)
     // this seems weird, but we can make a struct of one size,
     // then point a different pointer at it to "cast" it
     Object *el = calloc(1, size);
+    assert(el != NULL);
     *el = proto;
 
     // copy the description over
@@ -62,6 +64,7 @@ void *Object_new(size_t size, Object proto, char *description)
         return NULL;
     } else {
         // all done, we made an object of any type
+        assert(el!= NULL);
         return el;
     }
 }
