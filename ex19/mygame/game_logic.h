@@ -45,9 +45,9 @@ int Map_attack(void *self, int damage);
 int Map_init(void *self);
 
 int process_input(Map *game);
-Object RoomProto;
-Object MapProto;
-Object MonsterProto;
-Object Super_evil_monsterProto;
+extern Object RoomProto;
+extern Object MapProto;
+extern Object MonsterProto;
+extern Object Super_evil_monsterProto;
 
 #endif

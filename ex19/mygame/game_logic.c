@@ -11,6 +11,7 @@ int Monster_attack(void *self, int damage)
     printf("You attack %s!\n", monster->_(description));
 
     monster->hit_points -= damage;
+    printf("It did %d damage, and it has %d left.\n", damage, monster->hit_points);
 
     if(monster->hit_points > 0) {
         printf("It is still alive.\n");

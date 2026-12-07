@@ -1,8 +1,9 @@
 #include<stdio.h>
 #include "game_logic.h"
 
-int map_init(Map *map)
+int Map_init(void *self)
 {
+    Map *map = self;
     Room *hall = NEW(Room, "great Hall");
     Room *throne = NEW(Room, "The throne room");
     Room *arena = NEW(Room, "The arena, with the minotaur");
@@ -11,6 +12,7 @@ int map_init(Map *map)
 
     arena->bad_guy = NEW(Monster, "The evil minotaur");
     yard->bad_guy = Object_new(sizeof(Monster), Super_evil_monsterProto, "The super evil minotaur");
+    throne->bad_guy = NEW(Monster, "The evil minotaur");
 
     hall->north = throne;
     throne->west = arena;
