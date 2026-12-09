@@ -130,16 +130,23 @@ int process_input(Map *game)
 {
     printf("\n> ");
 
-    char ch = getchar();
-    getchar(); // eat ENTER
+    int ch = getchar();
+    if(ch == EOF){
+        printf("Giving up? You suck.\n");
+        return 0;
+    }
+    if(ch == '\n')
+        return 1;
 
+    int rest;
+    do{ 
+        rest = getchar(); 
+    } while(rest != EOF && rest !='\n');  //caputre the rest useless input      
+
+    // while((rest=getchar()) != EOF && rest != '\n'){};
     int damage = rand() % 4;
 
     switch(ch) {
-        case -1:
-            printf("Giving up? You suck.\n");
-            return 0;
-            break;
 
         case 'n':
             game->_(move)(game, NORTH);
