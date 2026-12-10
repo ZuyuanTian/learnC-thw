@@ -1,3 +1,5 @@
+#include "ex.h"
+
 static int special_value = 10;
 
 int pass_value(int value){
