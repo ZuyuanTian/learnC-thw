@@ -1,5 +1,6 @@
 CC = cc
 CFLAGS = -Wall -g
+#CFLAGS = -Wall -g -O0 -fno-optimize-sibling-calls
 
 all: ex22_main
 

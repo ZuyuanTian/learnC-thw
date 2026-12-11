@@ -1,9 +1,7 @@
-extern int special_value;
+int pass_value(int value, int new_value);
 
-int pass_value(int value);
-
-int pass_ref(int *ref);
+int pass_ref(int *value, int *new_value);
 
 int *access_special(void);
 
-int check_special(int *special_address);
+int check_special(void);

@@ -18,6 +18,8 @@ void scope_demo(int count)
     count = 3000;
 
     log_info("count after assign: %d", count);
+    // to investigate the
+    // scope_demo(count);
 }
 
 int main(int argc, char *argv[])
