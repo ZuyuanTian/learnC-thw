@@ -1,0 +1,2 @@
+- This is a template folder for C project
+- the content is the same as ex30 of LCTHW (ex30 also contains some code from ex29)

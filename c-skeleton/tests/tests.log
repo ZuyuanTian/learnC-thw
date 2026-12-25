@@ -1,1 +1,9 @@
-[ERROR] (tests/ex29_tests.c:27: errno: None func: main) Function fail_on_purpose return 1 for data: I fail and 13
+DEBUG tests/libex29_tests.c:66: ----- RUNNING: ./tests/libex29_tests
+DEBUG tests/libex29_tests.c:58: 
+----- test_dlopen
+DEBUG tests/libex29_tests.c:59: 
+----- test_functions
+DEBUG tests/libex29_tests.c:60: 
+----- test_failures
+DEBUG tests/libex29_tests.c:61: 
+----- test_dlclose

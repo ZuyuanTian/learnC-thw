@@ -8,8 +8,8 @@ OBJECTS=$(patsubst %.c,%.o,$(SOURCES))
 TEST_SRC=$(wildcard tests/*_tests.c)
 TESTS=$(patsubst %.c,%,$(TEST_SRC))
 
-TARGET_SRC=$(wildcard src/lib*.c)
-TARGET = $(patsubst src/%.c,build/%.a,$(TARGET_SRC))
+#TARGET_SRC=$(wildcard src/lib*.c)
+TARGET = build/libYOUR_LIBRARY.a
 SO_TARGET=$(patsubst %.a,%.so,$(TARGET))
 
 
@@ -35,7 +35,7 @@ build:
 .PHONY: tests
 tests: CFLAGS += $(TARGET)
 tests: $(TESTS)
-	sh ./tests/runtests.sh
+	bash ./tests/runtests.sh
 
 valgrind:
 	VALGRIND="valgrind --log-file=/tmp/valgrind-%p.log" $(MAKE)
