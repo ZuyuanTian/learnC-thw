@@ -1,0 +1,13 @@
+DEBUG tests/linklinst_tests.c:113: ----- RUNNING: ./tests/linklinst_tests
+DEBUG tests/linklinst_tests.c:103: 
+----- test_create
+DEBUG tests/linklinst_tests.c:104: 
+----- test_push_pop
+DEBUG tests/linklinst_tests.c:105: 
+----- test_unshift
+DEBUG tests/linklinst_tests.c:106: 
+----- test_remove
+DEBUG tests/linklinst_tests.c:107: 
+----- test_shift
+DEBUG tests/linklinst_tests.c:108: 
+----- test_destroy
