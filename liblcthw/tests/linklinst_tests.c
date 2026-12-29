@@ -8,6 +8,20 @@ char *test2 = "test2 data";
 char *test3 = "test3 data";
 
 
+static List *L1 = NULL;
+static List *L2 = NULL;
+char *l1n1 = "L1 first";
+char *l1n2 = "L1 second";
+char *l1n3 = "L1 third";
+char *l1n4 = "L1 last";
+
+
+char *l2n1 = "L2 first";
+char *l2n2 = "L2 second";
+char *l2n3 = "L2 third";
+char *l2n4 = "L2 forth";
+char *l2n5 = "L2 last";
+
 char *test_create()
 {
     list = List_create();
@@ -96,6 +110,13 @@ char *test_shift()
 }
 
 
+char* test_cpy()
+{
+    List* new = List_cpy(L1);
+    
+}
+
+
 
 char *all_tests() {
     mu_suite_start();
@@ -105,6 +126,23 @@ char *all_tests() {
     mu_run_test(test_unshift);
     mu_run_test(test_remove);
     mu_run_test(test_shift);
+
+    
+    
+    L1 = List_create();
+    List_push(L1, l1n1);
+    List_push(L1, l1n2);
+    List_push(L1, l1n3);
+    List_push(L1, l1n4);
+
+    L2 = List_create();
+    List_push(L2, l2n1);
+    List_push(L2, l2n2);
+    List_push(L2, l2n3);
+    List_push(L2, l2n4);
+    List_push(L2, l2n5);
+
+    
     mu_run_test(test_destroy);
 
     return NULL;

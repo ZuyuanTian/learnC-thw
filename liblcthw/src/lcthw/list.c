@@ -209,3 +209,15 @@ List* List_sep(List *list, int num_stays)
 
     return sub_list;
 }
+
+void List_info(List *list)
+{
+    printf("---------Link List Info----------");
+    printf("\nnumber of nodes in linklist is:%d\n", list ->count);
+    int i = 0;
+    LIST_FOREACH(list, first, next, cur)
+    {
+        printf("node:%d, valus: %s\n", i, cur->value);
+    }
+    printf("---------Info END----------");
+}
