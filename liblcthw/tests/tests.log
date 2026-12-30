@@ -1,13 +1,20 @@
-DEBUG tests/linklinst_tests.c:113: ----- RUNNING: ./tests/linklinst_tests
-DEBUG tests/linklinst_tests.c:103: 
+DEBUG tests/01_linklinst_tests.c:112: ----- RUNNING: ./tests/01_linklinst_tests
+DEBUG tests/01_linklinst_tests.c:100: 
 ----- test_create
-DEBUG tests/linklinst_tests.c:104: 
+DEBUG tests/01_linklinst_tests.c:101: 
 ----- test_push_pop
-DEBUG tests/linklinst_tests.c:105: 
+DEBUG tests/01_linklinst_tests.c:102: 
 ----- test_unshift
-DEBUG tests/linklinst_tests.c:106: 
+DEBUG tests/01_linklinst_tests.c:103: 
 ----- test_remove
-DEBUG tests/linklinst_tests.c:107: 
+DEBUG tests/01_linklinst_tests.c:104: 
 ----- test_shift
-DEBUG tests/linklinst_tests.c:108: 
+DEBUG tests/01_linklinst_tests.c:107: 
 ----- test_destroy
+DEBUG tests/02_new_func_linklist_tests.c:112: ----- RUNNING: ./tests/02_new_func_linklist_tests
+DEBUG tests/02_new_func_linklist_tests.c:100: 
+----- test_cpy
+DEBUG tests/02_new_func_linklist_tests.c:102: 
+----- test_conn
+DEBUG tests/02_new_func_linklist_tests.c:104: 
+----- test_sep

@@ -48,6 +48,13 @@ void *List_shift(List *list);
 /*remove a node*/
 void *List_remove(List *list, ListNode *node);
 
+
+List* List_cpy(List *list);
+List* List_conn(List *first_list, List *second_list);
+List* List_sep(List *list, int num_stays);
+void List_info(List *list);
+
+
 #define LIST_FOREACH(L, S, M, V) ListNode *_node = NULL;\
     ListNode *V = NULL;\
     for(V = _node = L->S; _node != NULL; V = _node = _node->M)

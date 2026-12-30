@@ -1,6 +1,7 @@
 #include <lcthw/list.h>
 #include <lcthw/dbg.h>
-
+#include <assert.h>
+#include <string.h>
 List *List_create()
 {
     return calloc(1, sizeof(List));
@@ -141,8 +142,7 @@ error:
     return result;
 }
 
-/* this is a shallow copy of the original linklist */
-/* since the pointer of value are same for two linklists*/
+/* this is a deep copy of the original linklist */
 List* List_cpy(List *list)
 {
     assert(list != NULL);
@@ -151,7 +151,9 @@ List* List_cpy(List *list)
 
     LIST_FOREACH(list, first, next, cur)
     {  
-        List_push(new_list, cur -> value);
+        char *new_value = calloc(strlen(cur -> value) + 1, sizeof(char));
+        strcpy(new_value, (char *)cur->value);
+        List_push(new_list, new_value);
     }
     assert(new_list != NULL);
     return new_list;
@@ -185,6 +187,15 @@ List* List_conn(List *first_list, List *second_list)
     return new_first_list;
 }
 
+int count_list(List *list)
+{   
+    int count = 0;
+    LIST_FOREACH(list, first, next, cur)
+    {
+        count++;
+    }
+    return count;
+}
 List* List_sep(List *list, int num_stays)
 {
     if(num_stays >= list->count)
@@ -201,11 +212,13 @@ List* List_sep(List *list, int num_stays)
         new_first = new_first -> next;
         count++;
     }
-    
     sub_list -> first = new_first;
+    assert(sub_list->count == count_list(sub_list));
 
-    list -> count = count;
     list -> last =  new_first -> prev;
+    new_first -> prev = NULL;
+    list -> last -> next = NULL;
+    list -> count = count_list(list);
 
     return sub_list;
 }
@@ -217,7 +230,7 @@ void List_info(List *list)
     int i = 0;
     LIST_FOREACH(list, first, next, cur)
     {
-        printf("node:%d, valus: %s\n", i, cur->value);
+        printf("node:%d, valus: %s\n", i++, (char *)cur->value);
     }
     printf("---------Info END----------");
 }
